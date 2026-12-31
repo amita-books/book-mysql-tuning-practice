@@ -349,3 +349,25 @@ blockquote {
   border-left: 2pt solid #000;
 }
 ul, ol { padding-left: 6mm; margin: 0 0 3mm 0; }
+
+/* ---------- 이 책에서 더한 것 (book-mysql-tuning-practice) ---------- */
+/* 예측 상자: ::: predict — 돌려 보기 전에 답을 적는 칸 */
+div.predict {
+  margin: 4mm 0;
+  padding: 2.5mm 3.5mm;
+  border: 1.5pt solid #000;
+  border-left-width: 6pt;
+  break-inside: avoid;
+}
+div.predict::before {
+  display: block;
+  font-family: "Nanum Gothic", sans-serif;
+  font-weight: 800;
+  margin-bottom: 1mm;
+  content: "✎ 먼저 예측해 보기";
+}
+div.predict > :last-child { margin-bottom: 0; }
+/* 장 끝 풀이: ## 풀이 {.answers} — 새 쪽에서 시작해 본문을 읽는 동안 눈에 들어오지 않게 */
+h2.answers { break-before: page; }
+/* 풀이 안의 한 항목: ### 풀이 1 … */
+h2.answers ~ h3::before { content: "◆ "; }
