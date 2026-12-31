@@ -51,7 +51,10 @@ case "$cmd" in
   counts) counts ;;
   q)      mysqlx -t -e "$1" ;;
   file)   nocr "$1" | mysqlx -t ;;
-  explain) echo "EXPLAIN $(one "$1");" | mysqlx -t ;;
+  explain) echo "EXPLAIN $(one "$1");" | mysqlx -t
+    # 인덱스를 못 쓰게 된 까닭 같은 경고가 있으면 함께 보여 줍니다 (3-02)
+    printf 'EXPLAIN %s;\nSHOW WARNINGS;\n' "$(one "$1")" | mysqlx -N -B \
+      | awk -F'\t' '$1=="Warning" { print "경고 " $2 ": " $3 }' ;;
   analyze) echo "EXPLAIN ANALYZE $(one "$1");" | mysqlx -N -B -r ;;
   measure) bash check.sh --measure "$1" ;;
   check)  bash check.sh "$@" ;;
