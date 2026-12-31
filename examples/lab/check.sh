@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # check.sh — 내가 쓴 쿼리를 답안과 맞춰 봅니다. MySQL 컨테이너 안에서 돕니다.
 #   docker compose exec mysql bash lab.sh check 번호 내쿼리.sql
+#   docker compose exec mysql bash lab.sh measure 쿼리.sql      (답안 없이 재기만)
 #
 # 보는 것 세 가지
 #   1. 결과가 같은가   — 행 순서까지 같은지, 순서만 다른지
@@ -10,12 +11,6 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 RUNS=5
-
-[ $# -eq 2 ] || { sed -n '3p' "$0"; exit 1; }
-num="$1"; mine="$2"
-ans="answers/$num.sql"
-[ -f "$ans" ]  || { echo "답안이 없습니다: $ans" >&2; exit 1; }
-[ -f "$mine" ] || { echo "파일이 없습니다: $mine" >&2; exit 1; }
 
 # 주석 줄을 빼고 한 문장으로 만듭니다(CR과 끝의 ; 는 떼어 냅니다).
 one() { tr -d '\r' < "$1" | grep -v '^[[:space:]]*--' | tr '\n' ' ' \
@@ -47,6 +42,22 @@ measure() {
   printf '%s %s\n' "$(printf '%s\n' "${ms[@]}" | sort -n | sed -n "${mid}p")" \
     "$(printf '%s\n' "${rows[@]}" | sort -n | sed -n "${mid}p")"
 }
+
+# 재기만: measure 쿼리.sql
+if [ "${1:-}" = "--measure" ]; then
+  [ -f "${2:-}" ] || { echo "파일이 없습니다: ${2:-}" >&2; exit 1; }
+  q_sql="$(one "$2")"
+  read -r q_n _ _ <<<"$(result "$q_sql")"
+  read -r q_ms q_rows <<<"$(measure "$q_sql")"
+  printf '%s — 결과 %s행 · %.2f ms · 읽은 행 %s\n' "$2" "$q_n" "$q_ms" "$q_rows"
+  exit 0
+fi
+
+[ $# -eq 2 ] || { sed -n '3,4p' "$0"; exit 1; }
+num="$1"; mine="$2"
+ans="answers/$num.sql"
+[ -f "$ans" ]  || { echo "답안이 없습니다: $ans" >&2; exit 1; }
+[ -f "$mine" ] || { echo "파일이 없습니다: $mine" >&2; exit 1; }
 
 m_sql="$(one "$mine")"; a_sql="$(one "$ans")"
 read -r m_n m_md5 m_sorted <<<"$(result "$m_sql")"

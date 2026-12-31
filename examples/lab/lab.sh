@@ -5,6 +5,7 @@
 #   counts                테이블별 행 수
 #   q "SQL"               SQL 한 줄 실행
 #   file 파일.sql         파일 하나 실행 (예: file ch/1-00/01-count-orders.sql)
+#   measure 파일.sql      결과 행 수 · 시간 · 읽은 행 재기 (예: measure ch/1-06/01-by-pk.sql)
 #   check 번호 파일.sql   내 쿼리를 답안과 맞춰 보기 (예: check 01 work/my01.sql)
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -45,6 +46,7 @@ case "$cmd" in
   counts) counts ;;
   q)      mysqlx -t -e "$1" ;;
   file)   nocr "$1" | mysqlx -t ;;
+  measure) bash check.sh --measure "$1" ;;
   check)  bash check.sh "$@" ;;
-  *) sed -n '2,7p' "$0"; exit 1 ;;
+  *) sed -n '2,8p' "$0"; exit 1 ;;
 esac
