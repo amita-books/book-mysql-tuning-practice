@@ -1,0 +1,8 @@
+-- 4-03 후보 ㄴ: LEFT JOIN + GROUP BY, COUNT(*)로 셈
+SELECT c.c_custkey, c.c_name,
+       COUNT(*) AS orders_n, MAX(o.o_orderdate) AS last_date
+  FROM customer c
+  LEFT JOIN orders o ON o.o_custkey = c.c_custkey
+ WHERE c.c_nationkey = 7
+ GROUP BY c.c_custkey, c.c_name
+ ORDER BY c.c_custkey;
