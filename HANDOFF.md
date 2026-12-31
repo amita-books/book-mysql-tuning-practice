@@ -52,7 +52,7 @@
    - 고친 장은 `CLAUDE.md`의 "장을 마치기 전" 다섯 단계(서식만 바꿨으면 전체 `python3 book/build.py --strict`로 PDF를 만들어 쪽을 눈으로 본다).
    - 아래 "검토 반영 기록"에 한 줄, `docs/decisions.md`의 "사용자 검토 반영"에 이유, 상황이 바뀌었으면 `BRIEF.md` 0절도 고친다.
    - 커밋 · 푸시.
-3. 정하지 않고 남긴 것: PDF 파일 이름, Releases 올리기(사용자에게 확인 뒤).
+3. 배포: `https://github.com/amita-books/book-mysql-tuning-practice/releases`. v1.0(2026-12-31, 223쪽)이 최신이다. 다음 릴리즈는 사용자가 말할 때, 전체 PDF를 엄격 빌드한 뒤 `mysql-tuning-practice-book-vX.Y.pdf`로 이름을 바꿔 올리고 노트에 바뀐 점과 전체 쪽수를 적는다(첫 책 방식).
 
 ## 검토 반영 기록
 
@@ -62,6 +62,7 @@
 | 2026-12-31 | 글 · 표 · 코드가 다닥다닥 붙어 쉴 틈이 없다 | `print.css` 끝에 "여백 넓히기" 덮어쓰기 블록(줄 간격 1.85, 제목 위 여백, 문단 · 표 · 코드 · 상자 사이 여백). 194쪽 → 223쪽 | 끝 |
 | 2026-12-31 | 차례가 너무 상세하다(같은 쪽 항목이 줄줄이) | 차례를 부와 장만으로(`build.py` `--toc-depth=1`), 부 항목은 굵게 · 위를 띄움. 부록 표지 `9-00-part.md`를 더하고 용어집 제목을 `9-03 용어집`으로 맞춤. 차례 4쪽 → 2쪽 | 끝 |
 | 2026-12-31 | 폴더를 `02_mysql-tuning-book`으로 옮기기 | `demo/book-mysql-tuning-practice` → `~/Study/98_학습자료/02_mysql-tuning-book`. 옛 BRIEF는 `BRIEF.old.md`(git 제외), 컨테이너는 새 위치에서 다시 띄움 | 끝 |
+| 2026-12-31 | 릴리즈를 안 달았다 | 첫 책 방식대로 `v1.0 첫 완성본` 릴리즈, 파일 `mysql-tuning-practice-book-v1.0.pdf`(223쪽) | 끝 |
 
 ## 앞 장에서 약속해 둔 것 (뒤 장에서 꼭 다룰 것)
 

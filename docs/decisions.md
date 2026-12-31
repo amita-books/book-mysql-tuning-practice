@@ -72,7 +72,7 @@ BRIEF.md의 결정(사용자가 2026-12-30에 정함)은 다시 적지 않는다
 
 | 항목 | 상태 |
 | --- | --- |
-| PDF 파일 이름, Releases 배포 | 미정 (BRIEF 7절) |
+| PDF 파일 이름, Releases 배포 | 2026-12-31: 사용자 지시("릴리즈 안 달았네")로 `v1.0 첫 완성본` 릴리즈. 파일 `mysql-tuning-practice-book-vX.Y.pdf`. 첫 책 `book-legacy-spring-board`의 방식(v1.0 → 보강마다 v1.1 …, 파일 이름에 버전)을 따름 |
 
 ### 3-01 (패턴 01)
 
