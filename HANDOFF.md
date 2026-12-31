@@ -17,11 +17,12 @@
 | 날짜 | 묶음 | 상태 |
 | --- | --- | --- |
 | 2026-12-31 | 폴더 · BRIEF 복사 · git · GitHub 레포 | 끝 |
-| 2026-12-31 | 재료 읽기(노트 e47eb02, book-template, 첫 책 decisions) · 구성안 초안 `docs/outline.md` · `docs/decisions.md` 시작 | 끝, **사용자 검토 대기** |
+| 2026-12-31 | 재료 읽기(노트 e47eb02, book-template, 첫 책 decisions) · 구성안 초안 `docs/outline.md` · `docs/decisions.md` 시작 | 끝 |
+| 2026-12-31 | 구성안 질문 2 ~ 5의 답 반영(decisions.md, outline 2절 이야기 줄기 · 8절) | 끝. **질문 1(1부 · 2부 순서)은 답의 뜻을 확인 중** |
 
 ## 다음 할 일
 
-1. **사용자가 `docs/outline.md`를 검토한다.** 그 8절의 질문 다섯 가지에 답을 받는다. 받은 답은 `docs/decisions.md`로 옮기고 outline을 고친다.
+1. **outline 8절 질문 1의 답을 받는다.** 답은 "앞에 둬"였고, 다리 부를 앞에 두라는 뜻인지 실습 준비를 앞에 두라는 뜻(지금 안)인지 확인하는 중이다. 다리 부가 앞이면 2부 예제를 독자가 직접 돌리지 못하는 문제(환경이 뒤에 옴)를 어떻게 풀지 함께 정한다. 답을 받으면 outline 1 · 2절과 decisions.md를 고치고 구성안 전체 승인을 받는다.
 2. **본문은 구성안 승인 전까지 쓰지 않는다.**
 3. 승인 뒤 (BRIEF 8절 4): 환경부터.
    - `book-template`을 가져와 빌드 도구를 놓는다(`book/build.py`, `docs/build-book.md`). 첫 책 `CLAUDE.md`처럼 이 책의 `CLAUDE.md`를 쓴다(7단 공통 구조는 빼고 outline의 리듬으로).
