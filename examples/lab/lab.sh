@@ -5,6 +5,8 @@
 #   counts                테이블별 행 수
 #   q "SQL"               SQL 한 줄 실행
 #   file 파일.sql         파일 하나 실행 (예: file ch/1-00/01-count-orders.sql)
+#   explain 파일.sql      실행 계획 보기 (EXPLAIN)
+#   analyze 파일.sql      실제로 돌리며 계획 보기 (EXPLAIN ANALYZE)
 #   measure 파일.sql      결과 행 수 · 시간 · 읽은 행 재기 (예: measure ch/1-06/01-by-pk.sql)
 #   check 번호 파일.sql   내 쿼리를 답안과 맞춰 보기 (예: check 01 work/my01.sql)
 set -euo pipefail
@@ -28,6 +30,9 @@ counts() {
 
 # Windows 편집기로 저장한 파일의 줄 끝(CRLF)에서 CR을 뗍니다.
 nocr() { tr -d '\r' < "$1"; }
+# 주석 줄을 빼고 한 문장으로(끝의 ; 는 뗌)
+one() { nocr "$1" | grep -v '^[[:space:]]*--' | tr '\n' ' ' \
+          | sed 's/;[[:space:]]*$//'; }
 
 cmd="${1:-}"; shift || true
 case "$cmd" in
@@ -46,7 +51,9 @@ case "$cmd" in
   counts) counts ;;
   q)      mysqlx -t -e "$1" ;;
   file)   nocr "$1" | mysqlx -t ;;
+  explain) echo "EXPLAIN $(one "$1");" | mysqlx -t ;;
+  analyze) echo "EXPLAIN ANALYZE $(one "$1");" | mysqlx -N -B -r ;;
   measure) bash check.sh --measure "$1" ;;
   check)  bash check.sh "$@" ;;
-  *) sed -n '2,8p' "$0"; exit 1 ;;
+  *) sed -n '2,10p' "$0"; exit 1 ;;
 esac
