@@ -1,0 +1,40 @@
+# MySQL 튜닝 연습 — 실습 환경
+#
+# 이 폴더(examples/lab)에서 명령을 칩니다. Windows의 PowerShell, macOS의 터미널 모두 같습니다.
+#   docker compose up -d mysql                     MySQL 띄우기 (포트 3311)
+#   docker compose run --rm gen                    TPC-H 데이터 만들기 (SF 0.5)
+#   docker compose exec mysql bash lab.sh load     넣기 + 손보기
+#   docker compose exec mysql bash lab.sh          명령 목록
+name: mtp
+services:
+  mysql:
+    image: mysql:8.0.46          # 책의 숫자를 잰 버전 (처음이면 약 800MB를 받습니다)
+    container_name: mtp-mysql
+    environment:
+      # 연습 전용 비밀번호. 실제 서버에는 이렇게 두지 않습니다.
+      MYSQL_ROOT_PASSWORD: practice
+      MYSQL_DATABASE: tpch
+      TZ: Asia/Seoul
+    ports:
+      - "3311:3306"
+    working_dir: /lab            # exec 로 부르는 lab.sh 가 이 폴더에서 돕니다
+    volumes:
+      - ./my.cnf:/etc/mysql/conf.d/practice.cnf:ro
+      - .:/lab                   # 이 폴더 전체 (스크립트 · SQL · work · data)
+      - mtp-data:/var/lib/mysql
+    mem_limit: 1800m             # 버퍼 풀 1G + 연결 · 정렬 · performance_schema 여유
+
+  # 데이터 생성기. run 할 때만 잠깐 뜨고 끝나면 지워집니다(--rm).
+  gen:
+    image: ghcr.io/astral-sh/uv:0.9.30-python3.12-bookworm-slim   # 약 180MB
+    profiles: ["tools"]          # up 할 때는 뜨지 않게
+    working_dir: /lab
+    volumes:
+      - .:/lab
+    environment:
+      SF: "0.5"
+    # tpchgen-cli 4.0.0 (Apache-2.0, 약 3.7MB)을 받아 data/sf0.5/ 에 .tbl 파일을 만듭니다
+    command: ["sh", "-c", "uvx tpchgen-cli@4.0.0 -s $$SF -o data/sf$$SF --overwrite && wc -l data/sf$$SF/*.tbl"]
+
+volumes:
+  mtp-data:

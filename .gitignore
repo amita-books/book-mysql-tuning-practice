@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# 빌드 결과물
+/book/build/
+
+# 실습: 생성기가 만든 데이터와 독자가 쓰는 쿼리
+/examples/lab/data/
+/examples/lab/work/*
+!/examples/lab/work/README.md
+
+# IDE
+.idea/
+.vscode/
