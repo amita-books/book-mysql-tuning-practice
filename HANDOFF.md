@@ -17,9 +17,19 @@
 | 날짜 | 묶음 | 상태 |
 | --- | --- | --- |
 | 2026-12-31 | 폴더 · BRIEF 복사 · git · GitHub 레포 | 끝 |
+| 2026-12-31 | 재료 읽기(노트 e47eb02, book-template, 첫 책 decisions) · 구성안 초안 `docs/outline.md` · `docs/decisions.md` 시작 | 끝, **사용자 검토 대기** |
 
 ## 다음 할 일
 
-1. BRIEF 8절 1: 원본 노트, `book-template` 빌드 도구, 첫 책 `docs/decisions.md` 읽기.
-2. BRIEF 8절 3: 책 전체 구성안을 `docs/outline.md`에 써서 사용자에게 보이기.
-3. **본문은 구성안 승인 전까지 쓰지 않는다.**
+1. **사용자가 `docs/outline.md`를 검토한다.** 그 8절의 질문 다섯 가지에 답을 받는다. 받은 답은 `docs/decisions.md`로 옮기고 outline을 고친다.
+2. **본문은 구성안 승인 전까지 쓰지 않는다.**
+3. 승인 뒤 (BRIEF 8절 4): 환경부터.
+   - `book-template`을 가져와 빌드 도구를 놓는다(`book/build.py`, `docs/build-book.md`). 첫 책 `CLAUDE.md`처럼 이 책의 `CLAUDE.md`를 쓴다(7단 공통 구조는 빼고 outline의 리듬으로).
+   - 노트 `lab/`을 `examples/lab/`(이름은 그때 정함)으로 옮기고 outline 5절대로 컨테이너용으로 바꾼다: `md5` → `md5sum`, `.gitattributes`, 데이터 생성 컨테이너, `work/` 폴더.
+   - 맥에서 컨테이너 채점기로 노트 숫자가 다시 나오는지 확인한다.
+4. 그다음 장을 하나씩. 한 장이 끝나면 멈추고 검토를 받는다.
+
+## 이어 받을 때 알아 둘 것
+
+- 재료 위치: 원본 노트는 `AmitaWhite/spring-boot-study`의 main `e47eb02`, `docs/notes/sql-tuning-practice/`. 첫 책은 `~/Study/98_학습자료/01_legacy-board-book`.
+- 노트 사실 메모: 패턴 08 · 11은 반례가 있고, 06 · 09 · 10(날짜만 쓴 키셋)은 결과가 틀리는 쿼리가 나온다. 05는 칸을 다 비우면 결과가 틀린다. EXPLAIN ANALYZE는 노트에서 8번 쓴다(DBeaver에서 보는 법을 2-07에서 정해야 함).
