@@ -373,3 +373,37 @@ h2.answers { break-before: page; }
 h2.answers ~ h3::before { content: "◆ "; }
 /* 새 쪽에서 시작하는 절: ## 제목 {.newpage} — 먼저 써 보기 전에 흔한 쿼리가 눈에 들어오지 않게 */
 h2.newpage, h3.newpage { break-before: page; }
+
+/* ---------- 여백 넓히기 (사용자 검토, 2026-12-31) ----------
+   초고 PDF가 "다닥다닥 붙어 읽을 때 쉴 틈이 없다"는 평을 받아, 위의 템플릿
+   값을 이 책에서만 덮어쓴다. 제목 위를 크게 띄워 절이 바뀌는 것이 보이게 하고,
+   문단 · 표 · 코드 · 상자 사이에 숨 쉴 틈을 둔다. */
+body { line-height: 1.85; }
+p { margin-bottom: 4.5mm; }
+ul, ol { margin-bottom: 4.5mm; }
+li { margin-bottom: 1.2mm; }
+li > p { margin-bottom: 1.5mm; }
+
+h1 { margin-bottom: 12mm; }
+h2 { margin: 16mm 0 6mm 0; padding-bottom: 1.5mm; }
+h3 { margin: 11mm 0 4mm 0; }
+h4 { margin: 7mm 0 2.5mm 0; }
+/* 제목 바로 아래의 표 · 코드 · 상자는 제목에 붙여 둔다 */
+h2 + *, h3 + *, h4 + * { margin-top: 0 !important; }
+
+div.code-with-path, div.sourceCode, pre:not(.sourceCode) { margin: 6mm 0 7mm 0; }
+div.code-with-path div.sourceCode { margin: 0; }
+div.code-cont { margin-top: -7mm; }
+pre, pre.sourceCode { padding: 2.2mm 3mm; line-height: 1.55; }
+
+table { margin: 6mm 0 7mm 0; }
+th, td { padding: 1.6mm 2.5mm; line-height: 1.6; }
+
+div.note, div.warning, div.tip, div.compare, div.check, div.quiz,
+div.principle, div.predict { margin: 7mm 0; padding: 3.5mm 4.5mm; }
+blockquote { margin: 6mm 0; padding: 1mm 0 1mm 5mm; }
+figure { margin: 7mm 0; }
+
+/* 차례: 부와 장만. 부는 굵게, 위를 띄운다 */
+nav#TOC > ul > li { margin-top: 1.8mm; font-weight: 400; }
+nav#TOC > ul > li:has(.toc-vol) { margin-top: 7mm; font-weight: 700; }

@@ -211,11 +211,13 @@ def pandoc_html(md_files, out_html, toc):
                [str(BOOK / "chapters"), str(BOOK / "assets"), str(ROOT)]),
            "-o", str(out_html)]
     if toc:
-        cmd += ["--toc", "--toc-depth=2"]
+        # 차례에는 부와 장만 싣는다. 절까지 실으면 같은 쪽 항목이 줄줄이 붙는다
+        cmd += ["--toc", "--toc-depth=1"]
     run(cmd)
 
 
 HEADING = re.compile(r'(<h([12])\b[^>]*\bid="([^"]+)"[^>]*>)')
+VOLUME_TEXT = re.compile(r"\s*(\d+부\b|부록\s*$)")
 TOC_LINK = re.compile(r'(<a href="#([^"]+)"[^>]*>)(.*?)(</a>)', re.S)
 
 
@@ -233,10 +235,13 @@ def fill_toc(html, pages):
         return html
     end = html.find("</nav>", start)
     toc = TOC_LINK.sub(
-        lambda m: '%s<span class="toc-text">%s</span>'
+        lambda m: '%s<span class="toc-text%s">%s</span>'
         '<span class="toc-dots"></span>'
         '<span class="toc-page">%s</span>%s'
-        % (m.group(1), m.group(3), pages.get(m.group(2), ""), m.group(4)),
+        % (m.group(1),
+           # "3부 …" · "부록"은 부 표지 항목: 굵게, 위를 띄운다 (print.css)
+           " toc-vol" if VOLUME_TEXT.match(m.group(3)) else "",
+           m.group(3), pages.get(m.group(2), ""), m.group(4)),
         html[start:end])
     return html[:start] + toc + html[end:]
 
