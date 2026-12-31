@@ -4,11 +4,10 @@
 
 ## 지금 위치
 
-- 로컬 폴더(임시): spring-boot-study 레포(`demo`) 아래 `book-mysql-tuning-practice/`.
-  - demo 레포 안에 있지만 **별도 git 저장소**다. demo 쪽에서는 추적하지 않은 폴더로 보인다. demo에 커밋하지 않는다.
-  - demo 레포의 Claude 세션은 worktree에서 돌기 때문에, 이 폴더에 쓸 때 Write 도구가 훅에 막힌다. 그래서 셸로 썼다. 폴더를 옮기면 이 문제는 없어진다.
-  - 사용자가 2027-01-02쯤 맥으로 돌아와 폴더를 옮길 예정이다. 후보는 BRIEF 8절의 `~/Study/98_학습자료/02_mysql-tuning-book`(지금은 BRIEF.md만 있음).
-  - 옮긴 뒤 할 일: `git remote -v`로 원격이 그대로인지 확인하고, 이 절의 경로를 고친다.
+- 로컬 폴더: `~/Study/98_학습자료/02_mysql-tuning-book` (2026-12-31 사용자 지시로 옮김. 그 전에는 spring-boot-study 레포 `demo` 아래 `book-mysql-tuning-practice/`였다).
+  - 이 폴더에 있던 브리프 옛 판은 `BRIEF.old.md`로 남겼다. git에는 넣지 않는다(`.git/info/exclude`). 지금 판은 `BRIEF.md`다.
+  - 실습 컨테이너는 옮긴 뒤 새 위치에서 다시 띄웠다. compose 프로젝트 이름이 `mtp`로 고정이라 볼륨 `mtp_mtp-data`를 그대로 쓴다(행 수 확인: orders 750,000 · lineitem 2,999,671 · legacy_stock 60,000).
+  - 폴더를 다시 옮길 때는 `examples/lab`에서 `docker compose down` → 옮기기 → 새 위치에서 `docker compose up -d mysql`. 컨테이너가 폴더를 `/lab`으로 붙여 쓰기 때문이다.
 - 원격: https://github.com/amita-books/book-mysql-tuning-practice (public, 2026-12-31 사용자가 공개로 만들라고 지시).
 - 브랜치: `main`. 사용자 지시("묶음마다 커밋하고 푸시")에 따라 main에 바로 커밋 · 푸시한다.
 
@@ -48,7 +47,7 @@
 
 ## 다음 할 일 — 사용자 검토 반영 단계
 
-1. 초고는 끝났다(0 ~ 6부, 부록 9-00 ~ 9-04). 사용자가 PDF를 읽으며 수정을 지시한다. 폴더를 옮기기 전까지는 이 폴더에서 고친다.
+1. 초고는 끝났다(0 ~ 6부, 부록 9-00 ~ 9-04). 사용자가 PDF를 읽으며 수정을 지시한다. 고치는 곳은 이 폴더(`~/Study/98_학습자료/02_mysql-tuning-book`)다.
 2. 수정 하나를 마칠 때마다:
    - 고친 장은 `CLAUDE.md`의 "장을 마치기 전" 다섯 단계(서식만 바꿨으면 전체 `python3 book/build.py --strict`로 PDF를 만들어 쪽을 눈으로 본다).
    - 아래 "검토 반영 기록"에 한 줄, `docs/decisions.md`의 "사용자 검토 반영"에 이유, 상황이 바뀌었으면 `BRIEF.md` 0절도 고친다.
@@ -62,6 +61,7 @@
 | 2026-12-31 | 노트 패턴 09 사실 오류 | 노트 쪽은 사용자가 spring-boot-study 메인 세션에 맡김. 책은 이미 고침(4-01) | 끝 |
 | 2026-12-31 | 글 · 표 · 코드가 다닥다닥 붙어 쉴 틈이 없다 | `print.css` 끝에 "여백 넓히기" 덮어쓰기 블록(줄 간격 1.85, 제목 위 여백, 문단 · 표 · 코드 · 상자 사이 여백). 194쪽 → 223쪽 | 끝 |
 | 2026-12-31 | 차례가 너무 상세하다(같은 쪽 항목이 줄줄이) | 차례를 부와 장만으로(`build.py` `--toc-depth=1`), 부 항목은 굵게 · 위를 띄움. 부록 표지 `9-00-part.md`를 더하고 용어집 제목을 `9-03 용어집`으로 맞춤. 차례 4쪽 → 2쪽 | 끝 |
+| 2026-12-31 | 폴더를 `02_mysql-tuning-book`으로 옮기기 | `demo/book-mysql-tuning-practice` → `~/Study/98_학습자료/02_mysql-tuning-book`. 옛 BRIEF는 `BRIEF.old.md`(git 제외), 컨테이너는 새 위치에서 다시 띄움 | 끝 |
 
 ## 앞 장에서 약속해 둔 것 (뒤 장에서 꼭 다룰 것)
 

@@ -8,7 +8,7 @@
 
 - **단계:** 구성안 승인 → 초고 끝(0 ~ 6부 + 부록 9-00 ~ 9-04). 지금은 **사용자 검토를 반영하는 단계**다. 사용자가 PDF를 읽고 수정을 지시하면 고치고, 고칠 때마다 이 절 · `HANDOFF.md` · `docs/decisions.md`를 함께 고친다.
 - **레포:** `amita-books/book-mysql-tuning-practice`, **public**(사용자 결정). `main`에 바로 커밋하고 묶음마다 푸시한다(7절 "첫 커밋 전에 묻는다"는 끝남).
-- **로컬 폴더:** 임시로 spring-boot-study 레포(`demo`) 아래 `book-mysql-tuning-practice/`. 사용자가 집에 돌아와 옮긴다. 옮기기 전까지의 수정도 이 폴더에서 한다. 8절 2의 `~/Study/98_학습자료/02_mysql-tuning-book`에는 이 브리프의 옛 판만 있다.
+- **로컬 폴더:** `~/Study/98_학습자료/02_mysql-tuning-book` (8절 2의 그 자리). 2026-12-31에 `demo` 아래 임시 폴더에서 옮겼다. 이 폴더에 있던 브리프 옛 판은 `BRIEF.old.md`(git 제외)로 남겼다.
 - **검토 방식:** 7절 "한 장씩 쓰고 멈춘다"는 사용자의 "묻지 말고 판단해서 진행"으로 바뀌었다. 판단은 `docs/decisions.md`에 이유와 함께 적는다. 레포 삭제 · 강제 푸시 · 외부 공지 · Releases 올리기는 하지 않고 남긴다.
 - **5절의 선택:** 스크립트는 컨테이너 안에서 돌린다(`docker compose exec mysql bash lab.sh …`). 데이터도 컨테이너(`docker compose run --rm gen`)로 만든다. 책의 출력은 터미널 표 기준이고, DBeaver 화면은 "검증하지 못함"으로 적었다.
 - **검증 환경:** 책의 숫자는 Intel Mac(i5) · OrbStack · MySQL 8.0.46에서 다시 잰 값이다. 2절의 "Apple Silicon"은 노트의 환경이다. 6절의 `ANALYZE TABLE` 사실은 노트의 일이고, 책의 6-01 실험은 `ANALYZE` 없이 해서 추정치(743,102)가 바뀌지 않았다.
