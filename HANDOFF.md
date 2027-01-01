@@ -49,7 +49,7 @@
 
 1. 초고는 끝났다(0 ~ 6부, 부록 9-00 ~ 9-04). 사용자가 PDF를 읽으며 수정을 지시한다. 고치는 곳은 이 폴더(`~/Study/98_학습자료/02_mysql-tuning-book`)다.
 2. 수정 하나를 마칠 때마다:
-   - 고친 장은 `CLAUDE.md`의 "장을 마치기 전" 다섯 단계(서식만 바꿨으면 전체 `python3 book/build.py --strict`로 PDF를 만들어 쪽을 눈으로 본다).
+   - 고친 장은 `CLAUDE.md`의 "장을 마치기 전" 다섯 단계(서식만 바꿨으면 전체 `python3 book/build.py --strict`로 PDF를 만들어 쪽을 눈으로 본다. 쪽 그림은 Ghostscript로: `gs -q -dNOPAUSE -dBATCH -sDEVICE=png16m -r60 -dFirstPage=N -dLastPage=N -sOutputFile=pN.png book/build/book.pdf`).
    - 아래 "검토 반영 기록"에 한 줄, `docs/decisions.md`의 "사용자 검토 반영"에 이유, 상황이 바뀌었으면 `BRIEF.md` 0절도 고친다.
    - 커밋 · 푸시.
 3. 배포: `https://github.com/amita-books/book-mysql-tuning-practice/releases`. v1.0(2026-12-31, 223쪽)이 최신이다. 다음 릴리즈는 사용자가 말할 때, 전체 PDF를 엄격 빌드한 뒤 `mysql-tuning-practice-book-vX.Y.pdf`로 이름을 바꿔 올리고 노트에 바뀐 점과 전체 쪽수를 적는다(첫 책 방식).
