@@ -45,6 +45,8 @@ SELECT table_name, column_name, ordinal_position
  ORDER BY table_name, ordinal_position;
 ```
 
+`information_schema.key_column_usage`처럼 점(`.`)으로 이으면 "`information_schema` 안의 `key_column_usage` 테이블"이라는 뜻입니다. 이 테이블에는 키마다 어느 열로 되어 있는지가 적혀 있어요. `table_schema = 'tpch'`는 연습 데이터베이스 `tpch`의 것만, `constraint_name = 'PRIMARY'`는 기본 키만 고르는 조건입니다. MySQL은 기본 키에 늘 `PRIMARY`라는 이름을 붙여요. `ordinal_position`은 키 안에서 그 열의 순서(1, 2, …)입니다.
+
 | TABLE_NAME | COLUMN_NAME | ORDINAL_POSITION |
 | --- | --- | ---: |
 | customer | c_custkey | 1 |

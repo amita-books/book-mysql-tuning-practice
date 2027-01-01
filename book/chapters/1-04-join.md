@@ -205,7 +205,7 @@ SELECT o.o_orderkey, l.l_linenumber, p.p_name, p.p_brand
 | `nation` | `customer` | `n_nationkey = c_nationkey` |
 | `part` | `legacy_stock` | `p_code = ls_p_code` |
 
-마지막 줄의 `p_code`와 `legacy_stock`은 연습용으로 더한 것이에요(2부). 3부에서 이 길로 잇는 쿼리가 느린 이유를 찾습니다.
+마지막 줄의 `p_code`(`P0000001` 모양의 부품 코드 열)와 `legacy_stock`(예전 시스템의 재고 테이블, `ls_p_code`가 부품 코드)은 연습용으로 더한 것이에요(2-02). 3부에서 이 길로 잇는 쿼리가 느린 이유를 찾습니다.
 
 ## 할 수 있다
 

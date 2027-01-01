@@ -201,7 +201,7 @@ SELECT o_orderkey, o_custkey, IFNULL(o_custkey, 0) AS cust_or_0
 
 비회원 주문에서는 `o_custkey <> 7`이 `NULL <> 7`, 곧 "모름"이 됩니다. 고객이 없으니 고객 7번이 아닌 것이 분명해 보이지만, SQL은 "모르는 값이 7이 아닌지 모른다"고 봐요. 그래서 `WHERE`가 버립니다.
 
-비회원 주문까지 넣고 싶다면 이렇게 씁니다.
+비회원 주문까지 넣고 싶다면, 앞 쿼리의 `WHERE` 줄을 이렇게 바꿉니다.
 
 ```{.sql .excerpt}
 WHERE o_custkey <> 7 OR o_custkey IS NULL

@@ -6,7 +6,9 @@
 
 > 고객 7번의 주문을 날짜순으로 보여 주세요. 같은 날이면 주문 키 순서입니다. 주문 키 · 주문일 · 금액이 필요해요.
 
-`work/my00.sql`에 쿼리를 써서 저장하고 채점합니다. 1-01에서 비슷한 쿼리를 썼어요.
+쓸 것: 테이블은 `orders`, 열은 주문 키 `o_orderkey` · 주문일 `o_orderdate` · 금액 `o_totalprice` · 고객 `o_custkey`입니다.
+
+VS Code에서 실습 폴더의 `work` 폴더에 새 파일 `my00.sql`을 만들고, 쿼리를 써서 저장한 뒤 채점합니다. 1-01에서 비슷한 쿼리를 썼어요. 명령은 늘 그렇듯 `lab` 폴더의 터미널에서 칩니다.
 
 ```console
 docker compose exec mysql bash lab.sh check 00 work/my00.sql
@@ -42,7 +44,7 @@ docker compose exec mysql bash lab.sh check 00 work/my00.sql
 
 ## 3. 읽은 행은 어디서 오나
 
-"읽은 행"은 MySQL이 문장마다 기록하는 `performance_schema`의 `ROWS_EXAMINED` 값입니다. 2-01에서 `performance_schema`를 켜 둔 이유예요.
+"읽은 행"은 MySQL이 문장마다 기록하는 `performance_schema`(문장마다 걸린 시간 · 읽은 행 같은 실행 기록을 모아 두는 곳)의 `ROWS_EXAMINED` 값입니다. 2-01에서 `performance_schema`를 켜 둔 이유예요.
 
 `ROWS_EXAMINED`는 편한 숫자지만 **근사치**입니다. 두 가지를 알아 두세요.
 
@@ -88,6 +90,8 @@ ch/2-03/02-plain-group.sql — 결과 1행 · 136.35 ms · 읽은 행 727829
                          using idx_orders_cust_date (...)
                          (actual time=0.274..130 rows=727828 loops=1)
 ```
+
+단계 이름은 글자 그대로 읽으면 됩니다. `Covering index range scan`은 인덱스만 범위로 읽고 끝내기(`Using index`와 같은 뜻), `Filter`는 조건으로 거르기, `Group aggregate`는 묶어서 집계하기, `Table scan`은 처음부터 끝까지 읽기예요. `(...)`는 이 책이 줄인 자리입니다.
 
 안쪽에서는 인덱스 항목 727,828개를 읽었습니다(맨 아래 줄). 그런데 `ROWS_EXAMINED`는 그 결과를 담아 둔 파생 테이블(`per_customer`, 49,998행)을 바깥에서 읽은 것만 셌어요. `Materialize`는 서브쿼리의 결과를 임시 테이블로 만들어 담는다는 뜻입니다.
 

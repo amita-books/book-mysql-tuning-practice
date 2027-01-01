@@ -132,6 +132,8 @@ SELECT o.o_orderkey, o.o_orderno, c.c_email, o.o_orderdate
 
 **이 패턴의 이름: 테이블이 다른 `OR`는 `UNION`으로 나누기.**
 
+`select_type`의 `PRIMARY`는 기본 키가 아니라 "바깥 쿼리 또는 첫 갈래"라는 뜻이고, `UNION`은 둘째 갈래부터, `UNION RESULT`는 갈래들을 합친 결과입니다. `key` 칸의 `PRIMARY`(기본 키 인덱스)와 이름만 같아요.
+
 **왜 바뀌나.** 첫 갈래(`id` 1)는 이메일 인덱스로 고객 하나를 찾고, 그 고객의 주문을 `idx_orders_cust_date`로 찾습니다. 둘째 갈래(`id` 2)는 주문번호 인덱스로 주문 하나를 찾고 그 고객을 기본 키로 찾아요. 마지막 줄 `UNION RESULT`가 두 결과를 모아 겹치는 행을 지우고 정렬합니다(`Using temporary; Using filesort`). 정렬할 행이 15개뿐이라 짧습니다.
 
 맨 끝의 `ORDER BY`는 두 갈래를 합친 결과 전체에 걸립니다. 그래서 `o.o_orderkey`가 아니라 결과의 열 이름 `o_orderkey`로 씁니다.
