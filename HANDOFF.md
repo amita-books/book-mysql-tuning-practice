@@ -52,7 +52,7 @@
    - 고친 장은 `CLAUDE.md`의 "장을 마치기 전" 다섯 단계(서식만 바꿨으면 전체 `python3 book/build.py --strict`로 PDF를 만들어 쪽을 눈으로 본다. 쪽 그림은 Ghostscript로: `gs -q -dNOPAUSE -dBATCH -sDEVICE=png16m -r60 -dFirstPage=N -dLastPage=N -sOutputFile=pN.png book/build/book.pdf`).
    - 아래 "검토 반영 기록"에 한 줄, `docs/decisions.md`의 "사용자 검토 반영"에 이유, 상황이 바뀌었으면 `BRIEF.md` 0절도 고친다.
    - 커밋 · 푸시.
-3. 배포: `https://github.com/amita-books/book-mysql-tuning-practice/releases`. v1.0(2026-12-31, 223쪽)이 최신이다. 다음 릴리즈는 사용자가 말할 때, 전체 PDF를 엄격 빌드한 뒤 `mysql-tuning-practice-book-vX.Y.pdf`로 이름을 바꿔 올리고 노트에 바뀐 점과 전체 쪽수를 적는다(첫 책 방식).
+3. 배포: `https://github.com/amita-books/book-mysql-tuning-practice/releases`. v1.1(2027-01-01, 230쪽)이 최신이다. v1.0(2026-12-31, 223쪽). 다음 릴리즈는 사용자가 말할 때, 전체 PDF를 엄격 빌드한 뒤 `mysql-tuning-practice-book-vX.Y.pdf`로 이름을 바꿔 올리고 노트에 바뀐 점과 전체 쪽수를 적는다(첫 책 방식).
 
 ## 검토 반영 기록
 
@@ -63,7 +63,8 @@
 | 2026-12-31 | 차례가 너무 상세하다(같은 쪽 항목이 줄줄이) | 차례를 부와 장만으로(`build.py` `--toc-depth=1`), 부 항목은 굵게 · 위를 띄움. 부록 표지 `9-00-part.md`를 더하고 용어집 제목을 `9-03 용어집`으로 맞춤. 차례 4쪽 → 2쪽 | 끝 |
 | 2026-12-31 | 폴더를 `02_mysql-tuning-book`으로 옮기기 | `demo/book-mysql-tuning-practice` → `~/Study/98_학습자료/02_mysql-tuning-book`. 옛 BRIEF는 `BRIEF.old.md`(git 제외), 컨테이너는 새 위치에서 다시 띄움 | 끝 |
 | 2026-12-31 | 릴리즈를 안 달았다 | 첫 책 방식대로 `v1.0 첫 완성본` 릴리즈, 파일 `mysql-tuning-practice-book-v1.0.pdf`(223쪽) | 끝 |
-| 2027-01-01 | Haiku 독자 평가(`reader-eval/haiku-reports/`, git 제외)와 목록으로 고치기 | 사실 오류 3(명령 세 줄 · 1-01 5절 · 보조 인덱스 7줄), 5-02 풀이 3(이름 조건 · 1,477,828 분해), 6-01 04 파일과 세션, 3-02 체크 문구, 상수 · 쉼표 · AS, 처음 나오는 용어를 본문에서 풀고 용어집 본 표 +26 · 새 절 "실행 계획의 칸과 값" 27 · "함수" 10. 223 → 230쪽. 다음 평가 메모 방식은 `reader-eval/NEXT.md`. 릴리즈는 올리지 않음(v1.0이 최신) | 끝 |
+| 2027-01-01 | Haiku 독자 평가(`reader-eval/haiku-reports/`, git 제외)와 목록으로 고치기 | 사실 오류 3(명령 세 줄 · 1-01 5절 · 보조 인덱스 7줄), 5-02 풀이 3(이름 조건 · 1,477,828 분해), 6-01 04 파일과 세션, 3-02 체크 문구, 상수 · 쉼표 · AS, 처음 나오는 용어를 본문에서 풀고 용어집 본 표 +26 · 새 절 "실행 계획의 칸과 값" 27 · "함수" 10. 223 → 230쪽. 다음 평가 메모 방식은 `reader-eval/NEXT.md`. 릴리즈는 다음 줄 | 끝 |
+| 2027-01-01 | v1.1 릴리즈 올려 줘 | `v1.1 용어 풀이 보강` 릴리즈, 파일 `mysql-tuning-practice-book-v1.1.pdf`(230쪽, 엄격 빌드 후) | 끝 |
 
 ## 앞 장에서 약속해 둔 것 (뒤 장에서 꼭 다룰 것)
 
