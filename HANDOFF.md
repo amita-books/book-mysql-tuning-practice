@@ -1,84 +1,40 @@
 # HANDOFF — 이어 받는 세션이 먼저 읽을 파일
 
-새 세션은 이 파일 → `CLAUDE.md` → `docs/outline.md` → `docs/decisions.md` 순서로 읽고 이어 간다. 일이 한 묶음 끝날 때마다 이 파일을 고치고 커밋 · 푸시한다.
+새 세션은 이 파일 → `CLAUDE.md` → `docs/outline.md` → `docs/decisions.md` 순서로 읽고 이어 간다. 책이 무엇이고 사용자가 무엇을 정했는지는 `BRIEF.md`에 있다.
 
 ## 지금 위치
 
-- 로컬 폴더: `~/Study/98_학습자료/02_mysql-tuning-book` (2026-12-31 사용자 지시로 옮김. 그 전에는 spring-boot-study 레포 `demo` 아래 `book-mysql-tuning-practice/`였다).
-  - 이 폴더에 있던 브리프 옛 판은 `BRIEF.old.md`로 남겼다. git에는 넣지 않는다(`.git/info/exclude`). 지금 판은 `BRIEF.md`다.
-  - 실습 컨테이너는 옮긴 뒤 새 위치에서 다시 띄웠다. compose 프로젝트 이름이 `mtp`로 고정이라 볼륨 `mtp_mtp-data`를 그대로 쓴다(행 수 확인: orders 750,000 · lineitem 2,999,671 · legacy_stock 60,000).
-  - 폴더를 다시 옮길 때는 `examples/lab`에서 `docker compose down` → 옮기기 → 새 위치에서 `docker compose up -d mysql`. 컨테이너가 폴더를 `/lab`으로 붙여 쓰기 때문이다.
-- 원격: https://github.com/amita-books/book-mysql-tuning-practice (public, 2026-12-31 사용자가 공개로 만들라고 지시).
-- 브랜치: `main`. 사용자 지시("묶음마다 커밋하고 푸시")에 따라 main에 바로 커밋 · 푸시한다.
+- 로컬 폴더: `~/Study/98_학습자료/02_mysql-tuning-book`.
+- 원격: https://github.com/amita-books/book-mysql-tuning-practice (public).
+- 브랜치: `main`. 바로 커밋하고 묶음마다 푸시한다.
+- 원고: 0 ~ 6부와 부록 9-00 ~ 9-04가 모두 있다. 사용자가 PDF를 읽고 수정을 지시하면 고친다.
+- 실습 컨테이너: `mtp-mysql`. 데이터는 볼륨 `mtp_mtp-data`에 들어 있다(compose 프로젝트 이름이 `mtp`로 고정). 다시 띄우기만 하면 된다.
 
-## 진행 상황
+  ```text
+  cd examples/lab && docker compose up -d mysql
+  ```
 
-| 날짜 | 묶음 | 상태 |
-| --- | --- | --- |
-| 2026-12-31 | 폴더 · BRIEF 복사 · git · GitHub 레포 | 끝 |
-| 2026-12-31 | 재료 읽기(노트 e47eb02, book-template, 첫 책 decisions) · 구성안 초안 `docs/outline.md` · `docs/decisions.md` 시작 | 끝 |
-| 2026-12-31 | 구성안 질문 2 ~ 5의 답 반영(decisions.md, outline 2절 이야기 줄기 · 8절) | 끝 |
-| 2026-12-31 | 질문 1의 답(다리 부를 앞에) 반영: 1부 다리 · 2부 실습 준비로 바꾸고 2-04 "1부를 내 화면에서" 추가 | 끝 |
-| 2026-12-31 | 사용자 "묻지 말고 판단해서 진행" → 구성안 승인으로 봄. 1-00 띄우기 장 결정. 빌드 도구 복사, `CLAUDE.md`, 실습 컨테이너(`examples/lab`) 맥에서 확인 | 끝 |
-| 2026-12-31 | 부록 9-01 명령 모음 · 9-02 막힐 때(오류 문장 실측) · 9-04 데이터셋 고르기. **원고 초고 끝** | 끝 |
-| 2026-12-31 | 원고 6-02 책 끝 섞인 문제 e1 ~ e6(겹침 e1 · 고칠 필요 없음 e2 · e6 · 고쳐도 같음 e4). **본문 끝** | 끝 |
-| 2026-12-31 | 원고 6-00 6부 표지 · 6-01 느린 쿼리를 받았을 때(보이지 않는 인덱스 실측 후 지움, 추정 743,102 그대로 확인) | 끝 |
-| 2026-12-31 | 원고 5-04 5부 섞인 문제 m5a ~ m5d. **5부 끝** | 끝 |
-| 2026-12-31 | 원고 5-03 큰손 10명 · 월별 집계에서 한 달(패턴 13+14, 1-04의 부푼 합계 고치기를 더 해 보기로) | 끝 |
-| 2026-12-31 | 원고 5-02 그 업종 고객의 최근 주문 20건(패턴 12, 계획부터 읽기, 반례: 고객 한 명이면 STRAIGHT_JOIN 2.7초) | 끝 |
-| 2026-12-31 | 원고 5-00 5부 표지 · 5-01 있는지만 · 세 열만(패턴 11+15, 반례: 없는 담당자는 EXISTS 330 ms vs COUNT 284 ms) | 끝 |
-| 2026-12-31 | 원고 4-05 4부 섞인 문제 m4a ~ m4d(NOT IN 0명 · 고칠 필요 작은 EXISTS · LEFT JOIN + WHERE · 숫자 IN 목록). **4부 끝** | 끝 |
-| 2026-12-31 | 원고 4-04 25,001번째 페이지(패턴 10 실험, 300 → 400 페이지에서 계획이 ALL로 바뀜, 행 값 비교는 890 ms) | 끝 |
-| 2026-12-31 | 원고 4-03 고객마다 주문 수와 마지막 주문일(패턴 08, 후보 넷 비교해서 고르기) | 끝 |
-| 2026-12-31 | 원고 4-02 그 부품을 산 적 있는 고객(패턴 07, EXISTS 1.6 ~ 2배) | 끝 |
-| 2026-12-31 | 원고 4-00 4부 표지 · 4-01 틀린 줄 모르는 쿼리(패턴 06+09). 답안 09를 고침(ORDER BY에 o_custkey DESC, decisions 참고) | 끝 |
-| 2026-12-31 | 원고 3-05 3부 섞인 문제 m3a ~ m3d(before/answers 새로 씀 · 실측). **3부 끝** | 끝 |
-| 2026-12-31 | 원고 3-04 패턴 05(IFNULL → 동적 SQL, 다 비우면 비회원 22,172건 빠짐, PREPARE로 `? IS NULL OR` 6행 · IFNULL 295,092행 실측) | 끝 |
-| 2026-12-31 | 원고 3-03 패턴 04(OR → UNION, UNION ALL이 겹친 행을 두 번 · UNION이 키 없는 행을 합침 둘 다 실측) | 끝 |
-| 2026-12-31 | 원고 3-02 패턴 02+03(아침 · 오후 · 저녁 이야기), `lab.sh explain`이 경고(SHOW WARNINGS의 Warning)도 보여 줌 | 끝 |
-| 2026-12-31 | 원고 3-00 3부 표지 · 3-01 패턴 01(여섯 단계를 상자로 짚는 손잡고 가기 장), 절 새 쪽 서식 `## … {.newpage}` | 끝 |
-| 2026-12-31 | 원고 2부(2-00 표지 · 2-01 환경 구성 · 2-02 손본 데이터 · 2-03 채점기) | 끝 |
-| 2026-12-31 | 원고 1-08 1부 확인 문제, 답안 `answers/b1 ~ b7.sql` | 끝 |
-| 2026-12-31 | 원고 1-07 실행 계획 읽기, `lab.sh explain` · `analyze` 추가 | 끝 |
-| 2026-12-31 | 원고 1-06 인덱스, `lab.sh measure` 추가. 실측: 인덱스로 36만 행 읽기가 전체 읽기보다 세 배 느림 → 원칙 고침(decisions.md 원고 절) | 끝 |
-| 2026-12-31 | 원고 1-04 두 테이블 잇기 · 1-05 쿼리 안의 쿼리 | 끝 |
-| 2026-12-31 | 원고 1-01 테이블과 키 · 1-02 NULL · 1-03 세고 묶기, 용어집 `9-03-glossary` 시작 | 끝 |
-| 2026-12-31 | 원고 `0-01-guide` · `1-00-part` · `1-00-setup`, 예측 상자(`::: predict`) · 장 끝 풀이(`## 풀이 {.answers}`, 새 쪽) 서식을 `print.css`에 더함. 엄격 검사 · PDF 확인 | 끝 |
+  행 수 확인값: orders 750,000 · lineitem 2,999,671 · legacy_stock 60,000.
 
-## 다음 할 일 — 사용자 검토 반영 단계
+## 다음에 고칠 때 순서
 
-1. 초고는 끝났다(0 ~ 6부, 부록 9-00 ~ 9-04). 사용자가 PDF를 읽으며 수정을 지시한다. 고치는 곳은 이 폴더(`~/Study/98_학습자료/02_mysql-tuning-book`)다.
-2. 수정 하나를 마칠 때마다:
-   - 고친 장은 `CLAUDE.md`의 "장을 마치기 전" 다섯 단계(서식만 바꿨으면 전체 `python3 book/build.py --strict`로 PDF를 만들어 쪽을 눈으로 본다. 쪽 그림은 Ghostscript로: `gs -q -dNOPAUSE -dBATCH -sDEVICE=png16m -r60 -dFirstPage=N -dLastPage=N -sOutputFile=pN.png book/build/book.pdf`).
-   - 아래 "검토 반영 기록"에 한 줄, `docs/decisions.md`의 "사용자 검토 반영"에 이유, 상황이 바뀌었으면 `BRIEF.md` 0절도 고친다.
-   - 커밋 · 푸시.
-3. 배포: `https://github.com/amita-books/book-mysql-tuning-practice/releases`. v1.1(2027-01-01, 230쪽)이 최신이다. v1.0(2026-12-31, 223쪽). 다음 릴리즈는 사용자가 말할 때, 전체 PDF를 엄격 빌드한 뒤 `mysql-tuning-practice-book-vX.Y.pdf`로 이름을 바꿔 올리고 노트에 바뀐 점과 전체 쪽수를 적는다(첫 책 방식).
+1. 고친 장은 `CLAUDE.md`의 "장을 마치기 전" 단계를 거친다.
+2. 서식만 바꿨으면 전체 `python3 book/build.py --strict`로 PDF를 만들어 쪽을 눈으로 본다. 쪽 그림은 Ghostscript로 그린다.
 
-## 검토 반영 기록
+   ```text
+   gs -q -dNOPAUSE -dBATCH -sDEVICE=png16m -r60 -dFirstPage=N -dLastPage=N -sOutputFile=pN.png book/build/book.pdf
+   ```
 
-| 날짜 | 사용자 지적 | 한 일 | 상태 |
-| --- | --- | --- | --- |
-| 2026-12-31 | 노트 패턴 09 사실 오류 | 노트 쪽은 사용자가 spring-boot-study 메인 세션에 맡김. 책은 이미 고침(4-01) | 끝 |
-| 2026-12-31 | 글 · 표 · 코드가 다닥다닥 붙어 쉴 틈이 없다 | `print.css` 끝에 "여백 넓히기" 덮어쓰기 블록(줄 간격 1.85, 제목 위 여백, 문단 · 표 · 코드 · 상자 사이 여백). 194쪽 → 223쪽 | 끝 |
-| 2026-12-31 | 차례가 너무 상세하다(같은 쪽 항목이 줄줄이) | 차례를 부와 장만으로(`build.py` `--toc-depth=1`), 부 항목은 굵게 · 위를 띄움. 부록 표지 `9-00-part.md`를 더하고 용어집 제목을 `9-03 용어집`으로 맞춤. 차례 4쪽 → 2쪽 | 끝 |
-| 2026-12-31 | 폴더를 `02_mysql-tuning-book`으로 옮기기 | `demo/book-mysql-tuning-practice` → `~/Study/98_학습자료/02_mysql-tuning-book`. 옛 BRIEF는 `BRIEF.old.md`(git 제외), 컨테이너는 새 위치에서 다시 띄움 | 끝 |
-| 2026-12-31 | 릴리즈를 안 달았다 | 첫 책 방식대로 `v1.0 첫 완성본` 릴리즈, 파일 `mysql-tuning-practice-book-v1.0.pdf`(223쪽) | 끝 |
-| 2027-01-01 | Haiku 독자 평가(`reader-eval/haiku-reports/`, git 제외)와 목록으로 고치기 | 사실 오류 3(명령 세 줄 · 1-01 5절 · 보조 인덱스 7줄), 5-02 풀이 3(이름 조건 · 1,477,828 분해), 6-01 04 파일과 세션, 3-02 체크 문구, 상수 · 쉼표 · AS, 처음 나오는 용어를 본문에서 풀고 용어집 본 표 +26 · 새 절 "실행 계획의 칸과 값" 27 · "함수" 10. 223 → 230쪽. 다음 평가 메모 방식은 `reader-eval/NEXT.md`. 릴리즈는 다음 줄 | 끝 |
-| 2027-01-01 | v1.1 릴리즈 올려 줘 | `v1.1 용어 풀이 보강` 릴리즈, 파일 `mysql-tuning-practice-book-v1.1.pdf`(230쪽, 엄격 빌드 후) | 끝 |
+3. `docs/decisions.md`의 "사용자 검토 반영"에 한 일과 이유를 적는다. 규칙이나 위치가 바뀌었으면 이 파일 · `CLAUDE.md` · `BRIEF.md`도 고친다.
+4. 커밋 · 푸시.
 
-## 앞 장에서 약속해 둔 것 (뒤 장에서 꼭 다룰 것)
+## 릴리즈
 
-- 1-04 6절 · 2-02 풀이 1: `part` ↔ `legacy_stock` 조인이 `ls_p_code` 인덱스로 하나씩 찾지 않는(`type: index`, 해시 조인) 이유 → **지킴**: 3-02 더 해 보기 · 풀이 9.
-- 1-02 풀이 2: `AND`에 모름이 끼면 0행 → **지킴**: 4-01 풀이 3.
-- 1-04 풀이 2 · 1-05 풀이 1: `LEFT JOIN` + `COUNT(*)`가 주문 없는 고객을 1로 셈 → **지킴**: 4-03 풀이 2.
-- 1-04 5절 풀이 3: 조인 뒤 1 쪽 합계가 부풂 → **지킴**: 5-03 풀이 3.
-- 1-05 5절: "월별 집계는 그대로 두고 싶다" → **지킴**: 5-03 둘째 보고서.
-- 1-05 6절: `UNION` vs `UNION ALL`이 결과를 바꿈 → **지킴**: 3-03 풀이 4.
-- 1-01 5절 · 2-03 풀이 1: 같은 값일 때 순서 → **지킴**: 4-01 풀이 6, 4-04 풀이 3.
-- 1-06 5절: 테이블 본체 다녀오기 줄이기 → **지킴**: 5-01 풀이 3.
+- https://github.com/amita-books/book-mysql-tuning-practice/releases. 최신은 v1.1(230쪽)이다.
+- 다음 릴리즈는 사용자가 말할 때 올린다. 전체 PDF를 엄격 빌드한 뒤 `mysql-tuning-practice-book-vX.Y.pdf`로 이름을 바꿔 올리고, 노트에 바뀐 점과 전체 쪽수를 적는다.
 
-## 이어 받을 때 알아 둘 것
+## 알아 둘 것
 
 - 재료 위치: 원본 노트는 `AmitaWhite/spring-boot-study`의 main `e47eb02`, `docs/notes/sql-tuning-practice/`. 첫 책은 `~/Study/98_학습자료/01_legacy-board-book`.
-- 노트 사실 메모: 패턴 08 · 11은 반례가 있고, 06 · 09 · 10(날짜만 쓴 키셋)은 결과가 틀리는 쿼리가 나온다. 05는 칸을 다 비우면 결과가 틀린다. EXPLAIN ANALYZE는 노트에서 8번 쓴다(DBeaver에서 보는 법을 2-07에서 정해야 함).
-- 실습 컨테이너 `mtp-mysql`은 맥에 데이터가 넣어진 채로 있다(볼륨 `mtp_mtp-data`). 다시 띄우기만 하면 된다: `cd examples/lab && docker compose up -d mysql`.
+- 독자 평가 보고서는 `reader-eval/`(git 제외)에 있다. 다음 평가 메모 방식은 `reader-eval/NEXT.md`.
+- 폴더를 옮길 때는 `examples/lab`에서 `docker compose down` → 옮기기 → 새 위치에서 `docker compose up -d mysql`. 컨테이너가 폴더를 `/lab`으로 붙여 쓰기 때문이다.
